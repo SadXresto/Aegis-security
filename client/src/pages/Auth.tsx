@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, ShieldCheck } from "lucid
 import { supabase } from "@/lib/supabase";
 
 export default function Auth() {
-  const [mode, setMode] = useState<"signin" | "signup" | "reset" | "update">("signin");
+  const [mode, setMode] = useState<"signin" | "signup" | "reset" | "update">(() => window.location.pathname === "/signup" || new URLSearchParams(window.location.search).get("mode") === "signup" ? "signup" : "signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -60,6 +60,22 @@ export default function Auth() {
     }
   };
 
+  const continueWithGoogle = async () => {
+    setError("");
+    setPending(true);
+    try {
+      if (!supabase) throw new Error("Authentication is not configured yet.");
+      const { error: oauthError } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: `${window.location.origin}/account` },
+      });
+      if (oauthError) throw oauthError;
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Google sign-in is unavailable right now.");
+      setPending(false);
+    }
+  };
+
   const title = mode === "signup" ? "Create your account." : mode === "reset" ? "Reset your password." : mode === "update" ? "Choose a new password." : "Welcome back.";
   const action = mode === "signup" ? "Create account" : mode === "reset" ? "Send reset link" : mode === "update" ? "Update password" : "Sign in";
 
@@ -84,6 +100,7 @@ export default function Auth() {
               {message && <p className="auth-feedback auth-feedback--success" role="status"><CheckCircle2 size={15} />{message}</p>}
               <button className="auth-submit" type="submit" disabled={pending}>{pending ? <Loader2 size={16} className="spin" /> : <ArrowRight size={16} />}{pending ? "Working…" : action}</button>
             </form>
+            {mode === "signin" && <button className="auth-google" type="button" onClick={continueWithGoogle} disabled={pending}>Continue with Google</button>}
             <div className="auth-switches">
               {mode === "signin" && <><button type="button" onClick={() => setMode("reset")}>Forgot password?</button><button type="button" onClick={() => setMode("signup")}>Create an account <ArrowRight size={14} /></button></>}
               {mode === "signup" && <button type="button" onClick={() => setMode("signin")}>Already have an account? Sign in <ArrowRight size={14} /></button>}

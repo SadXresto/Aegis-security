@@ -1,6 +1,7 @@
 /* Signal & Shield: Swiss/editorial structure, ink navy + mineral white, Signal Lime used sparingly, IBM Plex Mono for diagnostics, and calm motion. */
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./pages/platform-pages.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -273,6 +274,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.auth-google { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 10px; border: 1px solid #ccd5dc; background: #fff; color: var(--ink); font-size: 12px; font-weight: 600; transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out); }
+.auth-google:hover { border-color: #9fb6b1; background: #f7faf7; }
 
 /* Learning routes: reuse Signal & Shield tokens with a quieter reading rhythm. */
 .learning-shell { min-height: 100vh; background: var(--paper); color: var(--ink); }
