@@ -154,6 +154,9 @@ const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(
 
 export default defineConfig({
   plugins,
+  // Only public VITE_* variables are eligible for browser exposure. Server-only
+  // SUPABASE_SERVICE_ROLE_KEY stays in process.env and is never bundled.
+  envPrefix: "VITE_",
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "client", "src"),
